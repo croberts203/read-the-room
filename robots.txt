@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://croberts203.github.io/read-the-room/sitemap.xml
