@@ -9,3 +9,5 @@ A free website and installable app for practicing everyday psychology and negoti
 - Face tracking uses [@vladmandic/face-api](https://github.com/vladmandic/face-api) (MIT, see `fa/LICENSE.txt`).
 
 When you change the site, raise the version in the first line of `sw.js`.
+
+Search pages: `how-to/` and `sitemap.xml` are made by `node tools/build-pages.js` from the situations and lessons in `index.html` and from `research.js`. Run it after changing any of those; never edit `how-to/` by hand. A new situation needs an address and title in that script.

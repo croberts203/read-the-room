@@ -15,6 +15,6 @@ The library is `research.js`. The page draws itself from that file, so adding a 
 - `claim`: the takeaway in under 90 characters. `found`: what they did and saw, in your own words, with no quotes from the paper. `use`: one thing to do. `limit`: the honest catch.
 - `cite`: "Authors, year, Journal". `lessons` and `guides`: ids in `index.html` that it supports.
 
-**Then** run `node tools/check-research.js --online`. It must pass before a push.
+**Then** run `node tools/check-research.js --online`. It must pass before a push. Then run `node tools/build-pages.js` and commit the changed files in `how-to/` with it, so the search pages show the new study.
 
 If a new study contradicts advice elsewhere on the site, correct that advice too.
