@@ -1,0 +1,17 @@
+[
+  {
+    "relation": [
+      "delegate_permission/common.handle_all_urls"
+    ],
+    "target": {
+      "namespace": "android_app",
+      "package_name": "com.readtheroomguide.app",
+      "sha256_cert_fingerprints": [
+        "4C:B0:B8:D6:BB:03:3C:44:DF:90:7B:C1:F0:A9:69:D5:E9:F3:8F:BF:6E:79:49:AC:9E:E6:3B:6F:A7:CB:2C:72",
+        "E9:38:12:06:07:D7:65:F0:BD:BA:A0:96:FB:41:06:0A:D9:6C:03:9C:B5:3A:10:73:D3:33:1D:5E:5D:43:FB:6A",
+        "0A:E2:0A:9B:1D:0D:5B:6E:5E:D6:01:4C:A8:21:54:B5:73:20:60:52:D1:92:3B:22:39:4D:D4:26:09:08:5F:99",
+        "23:D7:2C:AE:93:94:86:C6:76:93:C2:C7:79:D8:1C:DF:74:69:56:47:1D:0D:8D:62:F5:0F:9E:8C:C2:92:16:32"
+      ]
+    }
+  }
+]

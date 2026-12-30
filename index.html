@@ -551,6 +551,6 @@ const hot=window.claude?.hot;hot?.snapshot?.(()=>S);hot?.ready?hot.ready(boot):b
 </script>
 <script>if("serviceWorker" in navigator)navigator.serviceWorker.register("sw.js").catch(()=>{})</script><script>
 // App-store builds open Amazon without the ID: Amazon only credits apps it has approved.
-(()=>{let n=!!window.ReactNativeWebView;try{if(/^(android-app:\/\/(org\.flytyingrecipes|com\.grainandkerf)\.|app-info:)/.test(document.referrer))sessionStorage.setItem('store_app','1');n=n||sessionStorage.getItem('store_app')==='1'}catch(e){}if(n)document.querySelectorAll('[data-amz]').forEach(a=>a.href=a.href.replace(/&tag=[^&]+/,''))})();
+(()=>{let n=!!window.ReactNativeWebView;try{if(/^(android-app:\/\/(org\.flytyingrecipes|com\.grainandkerf|com\.readtheroomguide)\.|app-info:)/.test(document.referrer))sessionStorage.setItem('store_app','1');n=n||sessionStorage.getItem('store_app')==='1'}catch(e){}if(n)document.querySelectorAll('[data-amz]').forEach(a=>a.href=a.href.replace(/&tag=[^&]+/,''))})();
 </script>
 </body></html>
