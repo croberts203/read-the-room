@@ -1,0 +1,17 @@
+.tool{margin:24px calc((100% - min(1080px,100vw - 40px))/2);background:var(--card);border:1px solid var(--line);border-radius:18px;padding:clamp(16px,3vw,28px);min-height:620px;scroll-margin-top:12px}
+.tool button,.use{font:inherit;font-weight:600;min-height:44px;padding:9px 16px;border-radius:12px;border:2px solid var(--link);background:none;color:var(--link);cursor:pointer}
+.tool button:focus-visible,.use:focus-visible,.tool input:focus-visible,.tool textarea:focus-visible{outline:3px solid #ff9570;outline-offset:2px}
+.tool button.go,.pick button[aria-pressed=true]{background:#1b45c4;border-color:#1b45c4;color:#fff}
+.tool button.sm{min-height:44px;padding:6px 12px;font-size:.92rem;margin-top:8px}
+.pick,.row{display:flex;flex-wrap:wrap;gap:10px}
+.cols{display:grid;grid-template-columns:minmax(0,1fr);gap:24px}
+@media(min-width:860px){.cols{grid-template-columns:minmax(0,1fr) minmax(0,1.25fr)}.out{position:sticky;top:12px;align-self:start}}
+.ff{display:grid;gap:14px;align-content:start}.ff label{display:block;font-weight:600;margin-bottom:4px;line-height:1.35}
+.ff input,.ff textarea{width:100%;font:inherit;padding:10px 12px;min-height:46px;border:1px solid var(--soft);border-radius:10px;background:var(--bg);color:var(--ink)}
+.ff ::placeholder{color:var(--soft);opacity:1;font-size:.92rem}
+.paper{background:#fff;color:#111a40;border-radius:12px;border:1px solid var(--line);padding:clamp(16px,3vw,26px);line-height:1.55}
+.paper .sub{font-weight:700;margin:0 0 14px;padding-bottom:12px;border-bottom:1px solid #d9dced}.txt{white-space:pre-wrap}
+.paper mark{background:#ffe08a;color:#111a40;border-radius:4px;padding:0 3px}
+.msg{font-weight:600;min-height:1.6em;margin:10px 0}
+.sample{margin:14px 0 26px}.sample .paper{margin:8px 0 10px}
+@media print{body{background:#fff!important}body>*:not(main),main>*:not(.tool),.pick,.tool>.m,.ff,.out>*:not(.paper){display:none!important}.tool,.paper,.paper .sub{border:0!important;padding:0!important;margin:0!important;background:#fff!important;min-height:0}.paper .sub{margin-bottom:16px!important}.paper mark{background:none}.w{max-width:none}.out{position:static}.cols{display:block}}

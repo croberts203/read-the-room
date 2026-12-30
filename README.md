@@ -11,3 +11,5 @@ A free website and installable app for practicing everyday psychology and negoti
 When you change the site, raise the version in the first line of `sw.js`.
 
 Search pages: `how-to/` and `sitemap.xml` are made by `node tools/build-pages.js` from the situations and lessons in `index.html` and from `research.js`. Run it after changing any of those; never edit `how-to/` by hand. A new situation needs an address and title in that script.
+
+Letters: `letters/templates.js` holds the fill-in letters, `letters/letter.js` runs the tool on each page, and `tools/letters-data.js` holds the advice and sources. The page folders in `letters/` are made by `tools/build-pages.js`, so never edit them by hand. A new letter goes in both data files, and in `LTR` in `index.html` for the situations it fits. State a rule or right only with an official page linked beside it.

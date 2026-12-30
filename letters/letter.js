@@ -1,0 +1,26 @@
+// The fill-in letter tool. The words come from templates.js. Nothing typed here is saved or sent.
+(()=>{const box=document.getElementById('tool');if(!box||!window.LETTERS)return;
+const slug=box.dataset.slug,{T,write,example}=LETTERS,t=T[slug],vals={};let n=0,ex=false;
+const el=(tag,a={},...k)=>{const e=document.createElement(tag);for(const i in a)i in e&&i!=='list'?e[i]=a[i]:e.setAttribute(i,a[i]);e.append(...k);return e};
+const pick=el('div',{className:'pick',role:'group'}),about=el('p',{className:'m'}),form=el('form',{className:'ff',autocomplete:'off'}),sub=el('p',{className:'sub'}),paper=el('div',{className:'txt'}),left=el('p',{className:'m',id:'left'}),msg=el('p',{className:'msg'});
+pick.setAttribute('aria-label','Kind of letter');msg.setAttribute('role','status');form.onsubmit=e=>e.preventDefault();
+const mark=(node,s)=>{node.textContent='';s.split(/(\[[^\]]+\])/).forEach((x,i)=>node.append(i%2?el('mark',{},x):x))};
+const iso=d=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
+const show=()=>{const r=write(slug,n,vals);mark(sub,r.subject);mark(paper,r.body);left.textContent=r.blanks.length?r.blanks.length+(r.blanks.length===1?' blank':' blanks')+' left to fill in, marked in the letter.':'No blanks left. Read it once more before you send it.';msg.textContent='';return r};
+const fields=()=>{form.textContent='';const probe={...example(slug,n)};write(slug,n,probe).used.forEach(id=>{const[label,sample,kind,opt]=t.fields[id],isD=kind==='date'||kind==='dy';
+const hint=t.versions[n][4]?.[id]||sample,big=kind==='long'||(!isD&&hint.length>30);const i=el(big?'textarea':'input',{id:'f-'+id});if(big)i.rows=kind==='long'?3:2;else i.type=isD?'date':'text';if(!isD)i.placeholder='Example: '+hint.replace(/\n/g,'; ');i.value=vals[id]||'';i.oninput=()=>{vals[id]=i.value;ex=false;show()};
+const l=el('label',{htmlFor:'f-'+id},label+(opt?' (optional)':''));form.append(el('div',{},l,i));
+if(id==='last'){const b=el('button',{type:'button',className:'sm'},'Two weeks from today');b.onclick=()=>{const d=new Date;d.setDate(d.getDate()+14);vals.last=i.value=iso(d);show()};form.lastChild.append(b)}})};
+const choose=k=>{n=k;[...pick.children].forEach((b,j)=>b.setAttribute('aria-pressed',j===k));about.textContent=t.versions[k][1];if(ex)Object.assign(vals,example(slug,k));fields();show()};
+t.versions.forEach((v,i)=>{const b=el('button',{type:'button'},v[0]);b.onclick=()=>choose(i);pick.append(b)});
+const text=r=>r.subject+'\n\n'+r.body,ready=r=>r.blanks.length?' It still has '+r.blanks.length+(r.blanks.length===1?' blank':' blanks')+' in brackets.':'';
+const btn=(name,cls,f)=>{const b=el('button',{type:'button',className:cls},name);b.onclick=f;return b};
+const copy=btn('Copy the letter','go',async()=>{const r=show();try{await navigator.clipboard.writeText(r.body);msg.textContent='Copied.'+ready(r)}catch{const g=getSelection(),a=document.createRange();a.selectNodeContents(paper);g.removeAllRanges();g.addRange(a);msg.textContent='Copying was blocked here. The letter is selected, so you can copy it yourself.'}});
+const mail=btn('Open in email','',()=>{const r=show();msg.textContent='Your email app should open.'+ready(r)+' If nothing happens, use Copy.';location.href='mailto:?subject='+encodeURIComponent(r.subject)+'&body='+encodeURIComponent(r.body.replace(/\n/g,'\r\n'))});
+const print=btn('Print','',()=>window.print());
+const sample=btn('Fill in an example','',()=>{Object.assign(vals,example(slug,n));ex=true;fields();show();msg.textContent='These are made-up details. Change them to yours.'});
+const clear=btn('Clear','',()=>{for(const k in vals)delete vals[k];ex=false;fields();show();msg.textContent='Cleared.'});
+box.textContent='';box.append(pick,about,el('div',{className:'cols'},form,el('div',{className:'out'},el('div',{className:'paper',id:'paper'},sub,paper),left,el('div',{className:'row'},copy,mail,print,sample,clear),msg,el('p',{className:'m'},'What you type stays on this page. It is not saved or sent, and it is gone when you leave.'))));
+choose(0);
+document.querySelectorAll('[data-use]').forEach(b=>{b.hidden=false;b.onclick=()=>{choose(+b.dataset.use);box.scrollIntoView({behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'});form.querySelector('input,textarea').focus({preventScroll:true})}});
+})();
